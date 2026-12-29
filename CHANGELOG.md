@@ -1,3 +1,10 @@
+## [2.11.1](https://github.com/WentTheFox/DiscordBotFramework/compare/v2.11.0...v2.11.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** accept i18next 26 as a peer dependency ([7b81a99](https://github.com/WentTheFox/DiscordBotFramework/commit/7b81a990fede30abab9ea719cd59bbfef771bea5))
+
 # [2.11.0](https://github.com/WentTheFox/DiscordBotFramework/compare/v2.10.7...v2.11.0) (2026-11-26)
 
 
