@@ -39,7 +39,8 @@ export function createI18nInitializer(options: CreateI18nInitializerOptions): (l
         escapeValue: false,
       },
       overloadTranslationOptionHandler: () => ({}),
-      showSupportNotice: false,
+      // Silences the i18next 25 console notice; 26 dropped the option and its type.
+      ...({ showSupportNotice: false } as object),
     }).then(() => i18next);
 
     return initPromise;
