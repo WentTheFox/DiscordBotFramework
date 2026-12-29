@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // `createSourceReloader` works by registering a Node module-customization hook
@@ -50,7 +50,7 @@ describe('createSourceReloader', () => {
   it('picks up a change to a file transitively imported by the reimported entry point, without re-evaluating modules outside rootDir', async () => {
     const scriptPath = join(root, 'fixture.mjs');
     await writeFile(scriptPath, `
-import { createSourceReloader } from ${JSON.stringify(reloaderModulePath)};
+import { createSourceReloader } from ${JSON.stringify(pathToFileURL(reloaderModulePath).href)};
 import { writeFileSync } from 'node:fs';
 
 const reloader = createSourceReloader({ rootDir: ${JSON.stringify(appDir)} });
